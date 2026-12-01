@@ -9,3 +9,7 @@
 1df2d135018a3ad2e5bf83f7983138c541bc2c74:patches/staging-6.18/mm-shmem-fix-truncate-hang-in-large-swap-entry.patch:sourcegraph-access-token:8
 1df2d135018a3ad2e5bf83f7983138c541bc2c74:patches/staging-7.3/mm-shmem-fix-truncate-hang-in-large-swap-entry.patch:sourcegraph-access-token:1
 1df2d135018a3ad2e5bf83f7983138c541bc2c74:patches/staging-7.3/mm-shmem-fix-truncate-hang-in-large-swap-entry.patch:sourcegraph-access-token:8
+
+# The initial hosted refresh includes prose naming an Open vSwitch C struct field.
+baa821343944b56660eb756c86d3fb4b23ba3c7e:patches/queue-6.1/openvswitch-advance-by-the-real-header-length-in-get_ipv6_ext_hdrs.patch:generic-api-key:28
+baa821343944b56660eb756c86d3fb4b23ba3c7e:patches/queue-6.6/openvswitch-advance-by-the-real-header-length-in-get_ipv6_ext_hdrs.patch:generic-api-key:28

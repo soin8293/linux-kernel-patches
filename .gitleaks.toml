@@ -1,0 +1,9 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Open vSwitch patch prose describes the C key struct field"
+condition = "AND"
+paths = ['''(?:^|[/\\])patches[/\\]queue-6\.(?:1|6)[/\\]openvswitch-advance-by-the-real-header-length-in-get_ipv6_ext_hdrs\.patch$''']
+regexTarget = "line"
+regexes = ['''^In all cases the OFPIEH12_\* bits stored in key->ipv6\.exthdrs depend on$''']

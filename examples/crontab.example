@@ -1,0 +1,2 @@
+# Use your own account's absolute paths and keep logs outside the repository.
+17 */6 * * * /usr/bin/python3 /home/your-user/.local/lib/cve-agent/dispatch.py /home/your-user/.config/cve-agent/dispatch.json >> /home/your-user/.config/cve-agent/cron.log 2>&1

@@ -1,0 +1,10 @@
+{
+  "repository": "/srv/linux-kernel-patches",
+  "state_directory": "/var/lib/cve-agent/dispatcher",
+  "refresh": "pull",
+  "scope_file": "/etc/cve-agent/scope.md",
+  "target_id": "authorized-test-vm",
+  "agent_command": ["/usr/bin/python3", "/opt/cve-agent/file-inbox.py", "/var/lib/cve-agent/inbox"],
+  "max_assignments": 5,
+  "agent_timeout": 300
+}

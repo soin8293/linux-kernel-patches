@@ -1,0 +1,11 @@
+# Reviewed historical findings. The original import contains C field names and upstream Git hashes.
+1df2d135018a3ad2e5bf83f7983138c541bc2c74:patches/queue-5.15/smb-server-free-session-data-in-user_session.c-with-.patch:generic-api-key:12
+1df2d135018a3ad2e5bf83f7983138c541bc2c74:patches/queue-6.1/smb-server-free-session-data-in-user_session.c-with-.patch:generic-api-key:12
+1df2d135018a3ad2e5bf83f7983138c541bc2c74:patches/queue-6.12/smb-server-free-session-data-in-user_session.c-with-.patch:generic-api-key:12
+1df2d135018a3ad2e5bf83f7983138c541bc2c74:patches/queue-6.6/smb-server-free-session-data-in-user_session.c-with-.patch:generic-api-key:12
+1df2d135018a3ad2e5bf83f7983138c541bc2c74:patches/staging-6.12/mm-shmem-fix-truncate-hang-in-large-swap-entry.patch:sourcegraph-access-token:1
+1df2d135018a3ad2e5bf83f7983138c541bc2c74:patches/staging-6.12/mm-shmem-fix-truncate-hang-in-large-swap-entry.patch:sourcegraph-access-token:8
+1df2d135018a3ad2e5bf83f7983138c541bc2c74:patches/staging-6.18/mm-shmem-fix-truncate-hang-in-large-swap-entry.patch:sourcegraph-access-token:1
+1df2d135018a3ad2e5bf83f7983138c541bc2c74:patches/staging-6.18/mm-shmem-fix-truncate-hang-in-large-swap-entry.patch:sourcegraph-access-token:8
+1df2d135018a3ad2e5bf83f7983138c541bc2c74:patches/staging-7.3/mm-shmem-fix-truncate-hang-in-large-swap-entry.patch:sourcegraph-access-token:1
+1df2d135018a3ad2e5bf83f7983138c541bc2c74:patches/staging-7.3/mm-shmem-fix-truncate-hang-in-large-swap-entry.patch:sourcegraph-access-token:8

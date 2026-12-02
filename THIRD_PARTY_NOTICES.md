@@ -20,4 +20,4 @@ The descriptions and version assertions derived from the [Linux Kernel CNA feed]
 
 ## Optional OpenBot/Hermes reference
 
-The optional Linux v0.1 archive retains its NOTICE and OpenBot license. Consult the included source pins and dependencies before redistribution.
+The optional Linux v0.1 archive retains the original NOTICE and OpenBot's PolyForm Noncommercial license. Its bundled security profile is derived from Moby. Keep the accompanying [Apache License 2.0 text](LICENSES/Moby-profiles-APACHE-2.0.txt) with the archive. Consult the included source pins and dependencies before redistribution. [Pinned Moby profile source](https://github.com/moby/profiles/tree/6fe7deb1b9fb7c0397a4593480d7d22b9ee8caef)

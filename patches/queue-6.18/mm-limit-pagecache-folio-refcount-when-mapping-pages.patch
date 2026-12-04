@@ -87,20 +87,18 @@ Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Pedro Falcato <pfalcato@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/mm.h | 36 ++++++++++++++++++++++++++++++++----
- mm/filemap.c       |  2 ++
- mm/huge_memory.c   | 32 ++++++++++++++++++++++++++++++--
- mm/memory.c        | 35 +++++++++++++++++++++++++++++++----
- mm/migrate.c       | 11 +++++++++++
- mm/swap.c          | 26 ++++++++++++++++++++++++++
- mm/userfaultfd.c   |  4 ++++
+ include/linux/mm.h |   36 ++++++++++++++++++++++++++++++++----
+ mm/filemap.c       |    2 ++
+ mm/huge_memory.c   |   32 ++++++++++++++++++++++++++++++--
+ mm/memory.c        |   35 +++++++++++++++++++++++++++++++----
+ mm/migrate.c       |   11 +++++++++++
+ mm/swap.c          |   26 ++++++++++++++++++++++++++
+ mm/userfaultfd.c   |    4 ++++
  7 files changed, 136 insertions(+), 10 deletions(-)
 
-diff --git a/include/linux/mm.h b/include/linux/mm.h
-index bc5771e26e1db..c81d7df84bef2 100644
 --- a/include/linux/mm.h
 +++ b/include/linux/mm.h
-@@ -1473,9 +1473,37 @@ vm_fault_t finish_fault(struct vm_fault *vmf);
+@@ -1473,9 +1473,37 @@ vm_fault_t finish_fault(struct vm_fault
   *   back into memory.
   */
  
@@ -141,7 +139,7 @@ index bc5771e26e1db..c81d7df84bef2 100644
  
  /**
   * folio_get - Increment the reference count on a folio.
-@@ -1487,7 +1515,7 @@ vm_fault_t finish_fault(struct vm_fault *vmf);
+@@ -1487,7 +1515,7 @@ vm_fault_t finish_fault(struct vm_fault
   */
  static inline void folio_get(struct folio *folio)
  {
@@ -150,11 +148,9 @@ index bc5771e26e1db..c81d7df84bef2 100644
  	folio_ref_inc(folio);
  }
  
-diff --git a/mm/filemap.c b/mm/filemap.c
-index ee6594e691456..d0392be2691e8 100644
 --- a/mm/filemap.c
 +++ b/mm/filemap.c
-@@ -3660,6 +3660,8 @@ static struct folio *next_uptodate_folio(struct xa_state *xas,
+@@ -3660,6 +3660,8 @@ static struct folio *next_uptodate_folio
  			continue;
  		if (!folio_try_get(folio))
  			continue;
@@ -163,11 +159,9 @@ index ee6594e691456..d0392be2691e8 100644
  		if (folio_test_locked(folio))
  			goto skip;
  		/* Has the page moved or been split? */
-diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-index b1a63681412dd..52b8c33859ace 100644
 --- a/mm/huge_memory.c
 +++ b/mm/huge_memory.c
-@@ -1525,6 +1525,7 @@ static vm_fault_t insert_pmd(struct vm_area_struct *vma, unsigned long addr,
+@@ -1525,6 +1525,7 @@ static vm_fault_t insert_pmd(struct vm_a
  {
  	struct mm_struct *mm = vma->vm_mm;
  	pgtable_t pgtable = NULL;
@@ -175,7 +169,7 @@ index b1a63681412dd..52b8c33859ace 100644
  	spinlock_t *ptl;
  	pmd_t entry;
  
-@@ -1561,6 +1562,10 @@ static vm_fault_t insert_pmd(struct vm_area_struct *vma, unsigned long addr,
+@@ -1561,6 +1562,10 @@ static vm_fault_t insert_pmd(struct vm_a
  		if (is_huge_zero_folio(fop.folio)) {
  			entry = pmd_mkspecial(entry);
  		} else {
@@ -186,7 +180,7 @@ index b1a63681412dd..52b8c33859ace 100644
  			folio_get(fop.folio);
  			folio_add_file_rmap_pmd(fop.folio, &fop.folio->page, vma);
  			add_mm_counter(mm, mm_counter_file(fop.folio), HPAGE_PMD_NR);
-@@ -1587,7 +1592,7 @@ static vm_fault_t insert_pmd(struct vm_area_struct *vma, unsigned long addr,
+@@ -1587,7 +1592,7 @@ out_unlock:
  	spin_unlock(ptl);
  	if (pgtable)
  		pte_free(mm, pgtable);
@@ -195,7 +189,7 @@ index b1a63681412dd..52b8c33859ace 100644
  }
  
  /**
-@@ -1655,6 +1660,7 @@ static vm_fault_t insert_pud(struct vm_area_struct *vma, unsigned long addr,
+@@ -1655,6 +1660,7 @@ static vm_fault_t insert_pud(struct vm_a
  		pud_t *pud, struct folio_or_pfn fop, pgprot_t prot, bool write)
  {
  	struct mm_struct *mm = vma->vm_mm;
@@ -203,7 +197,7 @@ index b1a63681412dd..52b8c33859ace 100644
  	spinlock_t *ptl;
  	pud_t entry;
  
-@@ -1680,6 +1686,10 @@ static vm_fault_t insert_pud(struct vm_area_struct *vma, unsigned long addr,
+@@ -1680,6 +1686,10 @@ static vm_fault_t insert_pud(struct vm_a
  	if (fop.is_folio) {
  		entry = folio_mk_pud(fop.folio, vma->vm_page_prot);
  
@@ -214,7 +208,7 @@ index b1a63681412dd..52b8c33859ace 100644
  		folio_get(fop.folio);
  		folio_add_file_rmap_pud(fop.folio, &fop.folio->page, vma);
  		add_mm_counter(mm, mm_counter_file(fop.folio), HPAGE_PUD_NR);
-@@ -1695,7 +1705,7 @@ static vm_fault_t insert_pud(struct vm_area_struct *vma, unsigned long addr,
+@@ -1695,7 +1705,7 @@ static vm_fault_t insert_pud(struct vm_a
  	update_mmu_cache_pud(vma, addr, pud);
  out_unlock:
  	spin_unlock(ptl);
@@ -223,7 +217,7 @@ index b1a63681412dd..52b8c33859ace 100644
  }
  
  /**
-@@ -1934,6 +1944,14 @@ int copy_huge_pud(struct vm_area_struct *dst_vma, struct vm_area_struct *src_vma
+@@ -1934,6 +1944,14 @@ int copy_huge_pud(struct vm_area_struct
  	if (page) {
  		struct folio *folio = page_folio(page);
  
@@ -238,7 +232,7 @@ index b1a63681412dd..52b8c33859ace 100644
  		folio_get(folio);
  		/*
  		 * TODO: once we support anonymous pages, use
-@@ -4855,6 +4873,16 @@ void remove_migration_pmd(struct page_vma_mapped_walk *pvmw, struct page *new)
+@@ -4855,6 +4873,16 @@ void remove_migration_pmd(struct page_vm
  	if (!(pvmw->pmd && !pvmw->pte))
  		return;
  
@@ -255,11 +249,9 @@ index b1a63681412dd..52b8c33859ace 100644
  	entry = pmd_to_swp_entry(*pvmw->pmd);
  	folio_get(folio);
  	pmde = folio_mk_pmd(folio, READ_ONCE(vma->vm_page_prot));
-diff --git a/mm/memory.c b/mm/memory.c
-index 2dc764e898fac..0473862703030 100644
 --- a/mm/memory.c
 +++ b/mm/memory.c
-@@ -1122,7 +1122,10 @@ static __always_inline void __copy_present_ptes(struct vm_area_struct *dst_vma,
+@@ -1122,7 +1122,10 @@ static __always_inline void __copy_prese
   * consecutive pages of the same folio by copying them as well.
   *
   * Returns -EAGAIN if one preallocated page is required to copy the next PTE.
@@ -271,7 +263,7 @@ index 2dc764e898fac..0473862703030 100644
   */
  static inline int
  copy_present_ptes(struct vm_area_struct *dst_vma, struct vm_area_struct *src_vma,
-@@ -1140,6 +1143,18 @@ copy_present_ptes(struct vm_area_struct *dst_vma, struct vm_area_struct *src_vma
+@@ -1140,6 +1143,18 @@ copy_present_ptes(struct vm_area_struct
  
  	folio = page_folio(page);
  
@@ -290,7 +282,7 @@ index 2dc764e898fac..0473862703030 100644
  	/*
  	 * If we likely have to copy, just don't bother with batching. Make
  	 * sure that the common "small folio" case is as fast as possible
-@@ -1321,9 +1336,9 @@ copy_pte_range(struct vm_area_struct *dst_vma, struct vm_area_struct *src_vma,
+@@ -1321,9 +1336,9 @@ again:
  		/*
  		 * If we need a pre-allocated page for this pte, drop the
  		 * locks, allocate, and try again.
@@ -302,7 +294,7 @@ index 2dc764e898fac..0473862703030 100644
  			break;
  		if (unlikely(prealloc)) {
  			/*
-@@ -1353,7 +1368,7 @@ copy_pte_range(struct vm_area_struct *dst_vma, struct vm_area_struct *src_vma,
+@@ -1353,7 +1368,7 @@ again:
  			goto out;
  		}
  		entry.val = 0;
@@ -311,7 +303,7 @@ index 2dc764e898fac..0473862703030 100644
  		goto out;
  	} else if (ret ==  -EAGAIN) {
  		prealloc = folio_prealloc(src_mm, src_vma, addr, false);
-@@ -2323,6 +2338,8 @@ static int insert_page_into_pte_locked(struct vm_area_struct *vma, pte_t *pte,
+@@ -2323,6 +2338,8 @@ static int insert_page_into_pte_locked(s
  	if (unlikely(is_zero_folio(folio))) {
  		pteval = pte_mkspecial(pteval);
  	} else {
@@ -320,7 +312,7 @@ index 2dc764e898fac..0473862703030 100644
  		folio_get(folio);
  		pteval = mk_pte(page, prot);
  		if (mkwrite) {
-@@ -5417,6 +5434,9 @@ vm_fault_t do_set_pmd(struct vm_fault *vmf, struct folio *folio, struct page *pa
+@@ -5412,6 +5429,9 @@ vm_fault_t do_set_pmd(struct vm_fault *v
  	if (unlikely(folio_test_has_hwpoisoned(folio)))
  		return ret;
  
@@ -330,7 +322,7 @@ index 2dc764e898fac..0473862703030 100644
  	/*
  	 * Archs like ppc64 need additional space to store information
  	 * related to pte entry. Use the preallocated table for that.
-@@ -5471,6 +5491,9 @@ vm_fault_t do_set_pmd(struct vm_fault *vmf, struct folio *folio, struct page *pa
+@@ -5466,6 +5486,9 @@ vm_fault_t do_set_pmd(struct vm_fault *v
   * @page: The first page to create a PTE for.
   * @nr: The number of PTEs to create.
   * @addr: The first address to create a PTE for.
@@ -340,7 +332,7 @@ index 2dc764e898fac..0473862703030 100644
   */
  void set_pte_range(struct vm_fault *vmf, struct folio *folio,
  		struct page *page, unsigned int nr, unsigned long addr)
-@@ -5637,6 +5660,10 @@ vm_fault_t finish_fault(struct vm_fault *vmf)
+@@ -5632,6 +5655,10 @@ fallback:
  		goto fallback;
  	}
  
@@ -351,11 +343,9 @@ index 2dc764e898fac..0473862703030 100644
  	folio_ref_add(folio, nr_pages - 1);
  	set_pte_range(vmf, folio, page, nr_pages, addr);
  	type = is_cow ? MM_ANONPAGES : mm_counter_file(folio);
-diff --git a/mm/migrate.c b/mm/migrate.c
-index 98d3c9c789f0c..d712f5eaf1170 100644
 --- a/mm/migrate.c
 +++ b/mm/migrate.c
-@@ -379,6 +379,17 @@ static bool remove_migration_pte(struct folio *folio,
+@@ -379,6 +379,17 @@ static bool remove_migration_pte(struct
  		    try_to_map_unused_to_zeropage(&pvmw, folio, old_pte, idx))
  			continue;
  
@@ -373,8 +363,6 @@ index 98d3c9c789f0c..d712f5eaf1170 100644
  		folio_get(folio);
  		pte = mk_pte(new, READ_ONCE(vma->vm_page_prot));
  
-diff --git a/mm/swap.c b/mm/swap.c
-index 2260dcd2775e7..20209e0efc2cd 100644
 --- a/mm/swap.c
 +++ b/mm/swap.c
 @@ -113,6 +113,32 @@ void __folio_put(struct folio *folio)
@@ -410,11 +398,9 @@ index 2260dcd2775e7..20209e0efc2cd 100644
  typedef void (*move_fn_t)(struct lruvec *lruvec, struct folio *folio);
  
  static void lru_add(struct lruvec *lruvec, struct folio *folio)
-diff --git a/mm/userfaultfd.c b/mm/userfaultfd.c
-index 0b479d09e313d..ca39280799e53 100644
 --- a/mm/userfaultfd.c
 +++ b/mm/userfaultfd.c
-@@ -207,6 +207,10 @@ int mfill_atomic_install_pte(pmd_t *dst_pmd,
+@@ -207,6 +207,10 @@ int mfill_atomic_install_pte(pmd_t *dst_
  		goto out_unlock;
  
  	if (page_in_cache) {
@@ -425,6 +411,3 @@ index 0b479d09e313d..ca39280799e53 100644
  		/* Usually, cache pages are already added to LRU */
  		if (newly_allocated)
  			folio_add_lru(folio);
--- 
-2.53.0
-

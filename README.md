@@ -10,6 +10,7 @@ Look up a Linux kernel CVE, see the affected versions reported upstream, and fol
 | See what happened in a real run | [CVE-2024-43888 walkthrough](docs/verification.md#follow-cve-2024-43888) |
 | Set up scheduled checks on Linux | [Installation and agent setup](docs/agent-integration.md#install-scheduled-delivery) |
 | Check when the data last refreshed | [GitHub Actions runs](https://github.com/soin8293/linux-kernel-patches/actions/workflows/update.yml) |
+| Explore the earlier AI patcher prototype | [Lab audit and limitations](docs/experimental-cve-patcher.md) |
 
 ## Try a CVE lookup
 

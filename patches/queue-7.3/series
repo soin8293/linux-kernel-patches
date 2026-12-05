@@ -430,7 +430,6 @@ arc-io-work-around-gcc-pr127718-in-__raw_write-w-l.patch
 arm64-mm-fix-destructor-for-unconstructed-hotplug-page-tables.patch
 arm64-cpufeature-remove-neoverse-v3-ae-from-the-bbml3-allow-list.patch
 arm64-cpufeature-remove-cortex-x4-from-the-bbml3-allow-list.patch
-arm64-drop-stdint.h-type-overrides-from-asm-neon-intrinsics.h.patch
 arm64-kexec-use-a-typed-entry-to-fix-kcfi-oops.patch
 asoc-amd-acp-fix-pdm-ring-buffer-address-on-acp7.x-resume.patch
 asoc-qcom-audioreach-only-disconnect-the-route-a-mixer-control-owns.patch
@@ -446,7 +445,6 @@ block-keep-rpm_active-in-blk_pre_runtime_resume-when-already-active.patch
 bluetooth-hci_qca-clear-qca_memdump-when-discarding-dump-packets.patch
 bluetooth-mgmt-fix-runtime-config-status-opcode.patch
 bpf-restrict-uprobe-ctx-writes-to-the-registers-ptrace-can-set.patch
-capabilities-check-pr_set_securebits-with-ns_capable.patch
 clang-format-fix-formatting-of-guard.patch
 cpufreq-cppc-set-cppc-enable-register-in-cpu_init.patch
 cpufreq-skip-inactive-policies-in-cpufreq_driver_target.patch
@@ -614,6 +612,7 @@ x86-mce-do-not-treat-cache-hierarchy-errors-as-memory-errors.patch
 x86-resctrl-add-snc-support-for-granite-rapids-d-cpu.patch
 xarray-fix-index-jumping-backwards-in-xas_find.patch
 xor-arm-arm64-move-neon-xor_gen-dispatch-into-the-glue-code.patch
+arm64-drop-stdint.h-type-overrides-from-asm-neon-intrinsics.h.patch
 zonefs-ignore-rlimit_fsize-above-llong_max-in-zonefs_write_check_limits.patch
 xfs-break-layouts-before-swapping-extents.patch
 xfs-fix-f_bfree-underflow-in-statfs.patch
@@ -723,3 +722,20 @@ gpiolib-clear-debounce-period-before-the-requested-f.patch
 gpiolib-don-t-overwrite-the-entire-flags-field-in-gp.patch
 gpiolib-wait-for-pending-label-frees-before-cleaning.patch
 gpiolib-free-the-label-of-lines-released-after-their.patch
+fuse-preserve-enotconn-after-failed-initialization-and-disconnect.patch
+drm-amd-display-seed-boot-clocks-to-avoid-lowering-pre-os-display-clocks.patch
+drm-vc4-rebuild-the-v3d-interrupt-mask-on-every-power-transition.patch
+drm-xe-include-error-injection.h-for-allow_error_injection.patch
+drm-xe-unwrap-sync-fences-before-adding-them-as-job-dependencies.patch
+hwmon-nct6775-fix-target-temp-and-tolerance-for-nct6106-6116-6126.patch
+i40e-fix-freeing-of-tx-rings-on-rx-allocation-failure.patch
+i40e-avoid-resetting-bql-state-when-freeing-temporary-tx-rings-in-set_ringparam.patch
+landlock-wrap-per-layer-access-masks-in-struct-layer_config.patch
+landlock-fix-layer-composition-of-landlock_access_fs_refer.patch
+ipvs-fix-problems-during-connection-deletion.patch
+ipvs-avoid-stack-overflow-from-recursive-connection-expiration.patch
+riscv-convert-pgtable_l4-l5_enabled-to-inline-function.patch
+riscv-mm-fix-hotplug-page-table-destructor-handling.patch
+userfaultfd-validate-the-whole-range-before-changing-write-protection.patch
+drm-gud-fix-potential-divide-error-due-to-optimisation.patch
+mm-shmem-don-t-drop-a-folio-whose-swap-write-failed.patch

@@ -117,7 +117,6 @@ firmware-cs_dsp-fix-memory-leak-on-cs_dsp_power_up-e.patch
 acpi-scan-print-the-offline-failure-message-in-acpi_.patch
 acpi-scan-do-not-hold-physical_node_lock-across-devi.patch
 asoc-wm_adsp-prevent-negative-string-length-in-wm_ad.patch
-bluetooth-hci_conn-fix-sco-esco-transport_unit_size-.patch
 bluetooth-l2cap-clear-request-identifiers-on-incomin.patch
 net-ethernet-bgmac-preserve-forced-2.5-gbps-link-spe.patch
 net-dsa-b53-force-flow-control-for-bcm5301x-cpu-port.patch
@@ -1052,3 +1051,10 @@ rcu-nocb-avoid-unsequenced-accesses-to-jiffies-in-sh.patch
 direct-io-remove-iocb_nowait-support.patch
 drm-amd-display-saturate-refresh-rates-in-v1-v2-free.patch
 nvme-stop-asynchronous-event-work-before-ana-teardow.patch
+drm-gud-fix-potential-divide-error-due-to-optimisation.patch
+cpufreq-intel_pstate-use-dedicated-lock-in-set_power_ctl_ee_state.patch
+eth-bnxt-fix-the-wake-condition.patch
+eth-ixgbe-fix-the-wake-condition.patch
+net-phylink-fix-sphinx-complaint-about-invalid-literal.patch
+mm-mmu_notifier-convert-config_mmu_notifier-range_in.patch
+powerpc-boot-fix-build-with-gcc-15.patch

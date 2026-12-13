@@ -1,11 +1,11 @@
 {
   "stable_queue": {
     "url": "https://git.kernel.org/pub/scm/linux/kernel/git/stable/stable-queue.git",
-    "revision": "9b23eebc5a2dcc7b14acaec93002e5f32512064f"
+    "revision": "8ffe6d94d5f3574eba394d8b52f1499c09f4eb23"
   },
   "cve_csv": {
     "url": "https://github.com/flying-coyote/nvd-csv",
-    "revision": "f33f1f3cabd0c44ada473b1165c2cc224ccf7943"
+    "revision": "2ebc29308d2703fcd2b8a9e2467a3585a2e3a2a6"
   },
   "kernel_cna": {
     "url": "https://git.kernel.org/pub/scm/linux/security/vulns.git",

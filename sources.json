@@ -5,11 +5,11 @@
   },
   "cve_csv": {
     "url": "https://github.com/flying-coyote/nvd-csv",
-    "revision": "181489521a4be5ea673e9f5fa037f7c05bc14963"
+    "revision": "85011ee0ee3a3a43daac91d3ac109dbe682009b3"
   },
   "kernel_cna": {
     "url": "https://git.kernel.org/pub/scm/linux/security/vulns.git",
-    "revision": "e4c0ecd483e8866ed1f82e9bd7e5e3dc6aeec649"
+    "revision": "d3cdc6bc599aaf4995eebee144265bdb97e1cea6"
   },
   "filter": "case-insensitive substring 'linux kernel' in products; not an applicability assessment"
 }

@@ -5,7 +5,7 @@
   },
   "cve_csv": {
     "url": "https://github.com/flying-coyote/nvd-csv",
-    "revision": "ed7358e7ee82995024a4e30d0ce9762a85ea04a7"
+    "revision": "f24f6a9644532bc69e91caad961d5b368e2a1c6f"
   },
   "kernel_cna": {
     "url": "https://git.kernel.org/pub/scm/linux/security/vulns.git",
